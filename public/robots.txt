@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ellahartsell.com/sitemap.xml
+Sitemap: https://www.ellahartsell.com/sitemap.xml

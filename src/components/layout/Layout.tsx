@@ -20,7 +20,7 @@ function ScrollManager() {
   return null;
 }
 
-const ORIGIN = 'https://ellahartsell.com';
+const ORIGIN = 'https://www.ellahartsell.com';
 
 /** Point the canonical and og:url tags at the current route, so each page is indexed as itself. */
 function CanonicalUrl() {
