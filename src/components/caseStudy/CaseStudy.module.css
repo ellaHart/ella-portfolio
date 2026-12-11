@@ -842,6 +842,13 @@
   display: grid;
   gap: var(--space-3);
 }
+/* Phone-screen recordings: a phone-width frame instead of the full column */
+.videoBlock[data-portrait] {
+  justify-items: center;
+}
+.videoBlock[data-portrait] > figure {
+  width: min(100%, 20rem);
+}
 
 /* ---------- Screens: readable individual phone screens ---------- */
 .screensBlock {

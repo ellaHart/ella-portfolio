@@ -214,7 +214,7 @@ export function Block({ block, onOpen }: { block: CaseStudyBlock; onOpen: OpenIm
 
     case 'video':
       return (
-        <div className={styles.videoBlock}>
+        <div className={styles.videoBlock} data-portrait={block.video.height > block.video.width || undefined}>
           <CaseVideo video={block.video} />
           {block.caption && <p className={styles.caption}>{block.caption}</p>}
         </div>

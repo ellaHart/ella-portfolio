@@ -44,7 +44,9 @@ export function SelectedWork() {
         x: () => -distance(),
         ease: 'none',
         scrollTrigger: {
-          trigger: section.current,
+          // Pin from the pinned element itself, so the whole 100svh stage is on screen
+          // (the section's top padding would otherwise push its bottom off-screen).
+          trigger: pin.current,
           pin: pin.current,
           start: 'top top',
           end: () => `+=${distance()}`,
@@ -98,25 +100,28 @@ export function SelectedWork() {
       };
       trackEl.addEventListener('focusin', onFocusIn);
 
-      // Video panels: match the video's height to the description beside it.
-      // The info column has a fixed width, so its height doesn't depend on the
-      // video's size (no feedback loop). Widths change, so re-measure the track.
-      // A height-matched 16:9 video can make a panel wider than the screen, so
-      // the whole panel (video + description together) is then scaled down to
-      // fit. It's a transform, so the measured heights above aren't affected
-      // and the video stays exactly as tall as the text; a negative margin
-      // gives back the layout space the scaling frees up.
+      // Video panels: every video is as tall as the tallest description, so all
+      // panels share one height and line up. The info column has a fixed width,
+      // so its height doesn't depend on the video's size (no feedback loop).
+      // If a panel is then wider or taller than the screen, every panel is
+      // scaled down by the same amount (a transform, so the measured heights
+      // above aren't affected); a negative margin gives back the layout space
+      // the scaling frees up.
       const videoPanels = gsap.utils.toArray<HTMLElement>('[data-video-panel]', trackEl);
-      const MIN_SCALE = 0.75; // keep body copy readable
+      const infos = videoPanels.map((p) => p.querySelector<HTMLElement>('[data-info]')).filter(Boolean) as HTMLElement[];
+      const MIN_SCALE = 0.7; // keep body copy readable
       const fitPanels = () => {
-        const available = window.innerWidth - 2 * parseFloat(getComputedStyle(trackEl).paddingLeft);
+        const infoH = Math.max(0, ...infos.map((el) => el.offsetHeight));
+        videoPanels.forEach((p) => p.style.setProperty('--info-h', `${infoH}px`));
+        const cs = getComputedStyle(trackEl);
+        const availableW = window.innerWidth - 2 * parseFloat(cs.paddingLeft);
+        const availableH = trackEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        const widest = Math.max(1, ...videoPanels.map((p) => p.offsetWidth - parseFloat(getComputedStyle(p).paddingRight)));
+        const scale = gsap.utils.clamp(MIN_SCALE, 1, Math.min(availableW / widest, availableH / Math.max(1, infoH)));
         videoPanels.forEach((p) => {
-          const width = p.offsetWidth; // layout width, unaffected by transforms
-          const content = width - parseFloat(getComputedStyle(p).paddingRight);
-          const scale = gsap.utils.clamp(MIN_SCALE, 1, available / content);
           p.style.transformOrigin = 'left center';
           p.style.transform = scale < 1 ? `scale(${scale})` : '';
-          p.style.marginRight = scale < 1 ? `${(scale - 1) * width}px` : '';
+          p.style.marginRight = scale < 1 ? `${(scale - 1) * p.offsetWidth}px` : '';
         });
       };
 
@@ -128,14 +133,8 @@ export function SelectedWork() {
           ScrollTrigger.refresh();
         });
       };
-      const sizeVideos = new ResizeObserver((entries) => {
-        entries.forEach((entry) => {
-          const panel = (entry.target as HTMLElement).closest<HTMLElement>('[data-video-panel]');
-          panel?.style.setProperty('--info-h', `${Math.round(entry.borderBoxSize[0].blockSize)}px`);
-        });
-        scheduleRefresh();
-      });
-      trackEl.querySelectorAll('[data-video-panel] [data-info]').forEach((el) => sizeVideos.observe(el));
+      const sizeVideos = new ResizeObserver(scheduleRefresh);
+      infos.forEach((el) => sizeVideos.observe(el));
       window.addEventListener('resize', scheduleRefresh);
 
       return () => {
@@ -234,7 +233,7 @@ export function SelectedWork() {
                 </dl>
 
                 <div data-rise>
-                  <Tags items={project.tags} />
+                  <Tags items={project.tags.slice(0, 3)} />
                 </div>
                 <div className={styles.cta} data-rise>
                   <ArrowLink to={`/work/${project.slug}`}>

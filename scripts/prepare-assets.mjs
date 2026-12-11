@@ -177,6 +177,32 @@ for (const f of (await readdir(`${SRC}/fortnite/accessibility`)).filter((f) => /
   }
 }
 
+// SIFT. Sources were extracted from the team's case-study deck (SIFT.pdf,
+// rendered at 3200px), the style guide and component sheets, the hi-fi
+// prototype board, and frames of the prototype recordings chosen where no
+// third-party feed content is on screen (see docs/PLAN.md). Research boards
+// that show participants' names are deliberately not included.
+{
+  const S = `${SRC}/sift`;
+  const OUTS = `${OUT}/images/projects/sift`;
+  await mkdir(OUTS, { recursive: true });
+  // Dense boards also get a full-size copy for the zoomable lightbox.
+  const boards = new Set(['journey-map', 'sitemap', 'task-flow', 'crazy-8s', 'sketches-onboarding', 'sketches-interventions', 'lofi-onboarding', 'lofi-limits', 'persona-maya', 'persona-jake', 'hmw-board', 'components-main', 'components-onboarding', 'mascot-sheet']);
+  for (const dir of ['deck', 'brand', 'screens']) {
+    for (const f of (await readdir(`${S}/${dir}`)).filter((f) => f.endsWith('.png'))) {
+      const name = f.replace('.png', '');
+      const width = dir === 'screens' ? 600 : 1800;
+      await sharp(`${S}/${dir}/${f}`).resize({ width, withoutEnlargement: true }).webp({ quality: 86, alphaQuality: 100 }).toFile(`${OUTS}/${name}.webp`);
+      if (boards.has(name)) await sharp(`${S}/${dir}/${f}`).webp({ quality: 86 }).toFile(`${OUTS}/${name}-lg.webp`);
+    }
+  }
+  await mkdir(`${OUT}/videos/sift`, { recursive: true });
+  for (const f of await readdir(`${S}/video`)) {
+    if (f.endsWith('-poster.png')) await sharp(`${S}/video/${f}`).resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toFile(`${OUTS}/${f.replace('.png', '.webp')}`);
+    else if (f.endsWith('.mp4')) await copyFile(`${S}/video/${f}`, `${OUT}/videos/sift/${f}`);
+  }
+}
+
 // Tipping, Reimagined. Iteration panels are cropped from Ella's process board
 // (stills/iter-*), interface stills from her prototype recording and her
 // original 2024 coded version (see docs/PLAN.md for timestamps).

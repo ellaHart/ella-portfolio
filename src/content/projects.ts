@@ -2,6 +2,7 @@ import { ac, answerCampusCaseStudy } from './caseStudies/answerCampus';
 import { fn, fortniteCaseStudy } from './caseStudies/fortnite';
 import { md, minecraftDungeonsCaseStudy } from './caseStudies/minecraftDungeons';
 import { tinyTempoCaseStudy, tt } from './caseStudies/tinyTempo';
+import { sift, siftCaseStudy } from './caseStudies/sift';
 import { tip, tippingCaseStudy } from './caseStudies/tipping';
 import type { Project } from './types';
 
@@ -24,6 +25,23 @@ export const projects: Project[] = [
     accent: '#15132b',
     externalLink: { label: 'Play on itch.io', href: 'https://nerdlab.itch.io/answer-campus-first-semester' },
     caseStudy: answerCampusCaseStudy,
+  },
+  {
+    slug: 'sift',
+    title: 'SIFT',
+    headline: 'Helping teens scroll with intention.',
+    summary: 'A digital wellness companion helping teens develop more intentional scrolling habits.',
+    role: 'UI/UX Designer & Visual Designer',
+    industry: 'Digital wellness',
+    category: 'UI/UX Design · UX Research',
+    duration: 'August – December 2026',
+    year: '2026',
+    tags: ['Figma', 'FigJam', 'Procreate', 'UX research', 'Brand identity'],
+    cover: { src: sift.prototype.poster, alt: sift.prototype.label, width: 1600, height: 900 },
+    video: { src: sift.prototype.src, width: sift.prototype.width, height: sift.prototype.height },
+    featured: true,
+    accent: '#16306B',
+    caseStudy: siftCaseStudy,
   },
   {
     slug: 'minecraft-dungeons',
@@ -64,22 +82,6 @@ export const projects: Project[] = [
     featured: true,
     accent: '#5b3a2a',
     caseStudy: tippingCaseStudy,
-  },  {
-    slug: 'fortnite',
-    title: 'Fortnite',
-    headline: 'Exploring game UI through visual design & accessibility',
-    summary: 'Exploring Fortnite’s visual language through interface design, style guide development, and accessibility testing.',
-    role: 'UI Designer',
-    industry: 'Gaming / Interactive Entertainment',
-    category: 'Game UI Design',
-    duration: '2 weeks',
-    year: '2026',
-    tags: ['Photoshop', 'Visual design', 'Style guide', 'Color-vision simulation', 'Game UI'],
-    cover: fn.refined,
-    video: { src: '/videos/fortnite-preview.mp4', width: 1920, height: 1080 },
-    featured: true,
-    accent: '#0b3fb3',
-    caseStudy: fortniteCaseStudy,
   },
   {
     slug: 'tiny-tempo',
@@ -99,7 +101,23 @@ export const projects: Project[] = [
     accent: '#14204a',
     caseStudy: tinyTempoCaseStudy,
   },
-
+  {
+    slug: 'fortnite',
+    title: 'Fortnite',
+    headline: 'Exploring game UI through visual design & accessibility',
+    summary: 'Exploring Fortnite’s visual language through interface design, style guide development, and accessibility testing.',
+    role: 'UI Designer',
+    industry: 'Gaming / Interactive Entertainment',
+    category: 'Game UI Design',
+    duration: '2 weeks',
+    year: '2026',
+    tags: ['Photoshop', 'Visual design', 'Style guide', 'Color-vision simulation', 'Game UI'],
+    cover: fn.refined,
+    video: { src: '/videos/fortnite-preview.mp4', width: 1920, height: 1080 },
+    featured: false,
+    accent: '#0b3fb3',
+    caseStudy: fortniteCaseStudy,
+  },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);

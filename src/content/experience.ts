@@ -54,4 +54,19 @@ export const certifications: Certification[] = [
   cert('google-start-the-ux-design-process', 'Start the UX Design Process: Empathize, Define, and Ideate', 'Jun 21, 2026', '6AMJ2WPJLV3N'),
   cert('google-build-wireframes-and-low-fidelity-prototypes', 'Build Wireframes and Low-Fidelity Prototypes', 'Jul 13, 2026', 'REDM7JO0AH66'),
   cert('google-conduct-ux-research-and-test-early-concepts', 'Conduct UX Research and Test Early Concepts', 'Oct 22, 2026', '30M7SQV39W06'),
+  // ELVTR's certificate is image-only with a QR code, so there's no verify link.
+  {
+    slug: 'elvtr-ux-ui-for-gaming',
+    name: 'UX/UI for Gaming',
+    issuer: 'ELVTR',
+    date: 'Nov 6, 2026',
+    pdf: '/certifications/elvtr-ux-ui-for-gaming.pdf',
+    thumbnail: { src: '/images/desktop/certifications/elvtr-ux-ui-for-gaming-thumb.webp', alt: '', width: 480, height: 339 },
+    preview: {
+      src: '/images/desktop/certifications/elvtr-ux-ui-for-gaming.webp',
+      alt: 'ELVTR certificate of completion awarded to Ella Hartsell for exceptional performance in UX/UI for Gaming, issued November 6, 2026',
+      width: 1800,
+      height: 1271,
+    },
+  },
 ];
