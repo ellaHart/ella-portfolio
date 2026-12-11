@@ -31,7 +31,7 @@ export type CaseStudyBlock =
   /** Paragraphs, optionally introduced by a small heading. */
   | { kind: 'text'; heading?: string; body: string[] }
   /** One or more images; `expandable` opens them in the zoomable lightbox. */
-  | { kind: 'figure'; images: ImageAsset[]; caption?: string; expandable?: boolean }
+  | { kind: 'figure'; images: ImageAsset[]; caption?: string; expandable?: boolean; pixelated?: boolean }
   /**
    * Short text beside a small image. `reference` labels the image as someone
    * else's work (e.g. an original game screen) so it's never mistaken for mine.
@@ -87,7 +87,9 @@ export type CaseStudyBlock =
   /** Large pull quote. */
   | { kind: 'quote'; text: string }
   /** Colour swatches taken from the design itself; `note` says where they came from. */
-  | { kind: 'palette'; items: { name: string; hex: string; use: string }[]; note?: string };
+  | { kind: 'palette'; items: { name: string; hex: string; use: string }[]; note?: string }
+  /** Simple system diagram: each row is two parts and how they talk to each other. */
+  | { kind: 'architecture'; label: string; links: { from: string; via: string; to: string }[]; note?: string };
 
 export type CaseVideoAsset = {
   src: string;
@@ -164,6 +166,8 @@ export type CaseStudy = {
     body?: string[];
     /** Optional featured image of the final design. */
     image?: ImageAsset;
+    /** Optional demonstration video. */
+    video?: CaseVideoAsset;
     metrics?: Metric[];
     highlights?: string[];
     note?: string;

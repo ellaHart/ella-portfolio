@@ -51,7 +51,7 @@ export function Block({ block, onOpen }: { block: CaseStudyBlock; onOpen: OpenIm
 
     case 'figure':
       return (
-        <figure className={styles.figure} data-count={block.images.length}>
+        <figure className={styles.figure} data-count={block.images.length} data-pixelated={block.pixelated || undefined}>
           <div className={styles.figureImages}>
             {block.images.map((img) =>
               block.expandable ? (
@@ -76,6 +76,30 @@ export function Block({ block, onOpen }: { block: CaseStudyBlock; onOpen: OpenIm
             </li>
           ))}
         </ol>
+      );
+
+    case 'architecture':
+      return (
+        <figure className={styles.architecture}>
+          <ol className={styles.archLinks} aria-label={block.label}>
+            {block.links.map((l) => (
+              <li key={l.from + l.to}>
+                <span className="visually-hidden">
+                  {l.from} and {l.to}, connected by {l.via}.
+                </span>
+                <span className={styles.archRow} aria-hidden="true">
+                  <span className={styles.archNode}>{l.from}</span>
+                  <span className={styles.archVia}>
+                    <span className={styles.archLine} />
+                    <span className={styles.archViaText}>{l.via}</span>
+                  </span>
+                  <span className={styles.archNode}>{l.to}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          {block.note && <figcaption className={styles.caption}>{block.note}</figcaption>}
+        </figure>
       );
 
     case 'palette':

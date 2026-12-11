@@ -65,8 +65,8 @@ export default function About() {
           </div>
 
           <div className={styles.actions}>
-            <ArrowLink to={site.resumeHref} icon="download" variant="solid">
-              Download resume (PDF)
+            <ArrowLink to={site.resumeHref} icon="arrow-up-right" variant="solid">
+              View resume (PDF)
             </ArrowLink>
             <ul className={styles.links} aria-label="Elsewhere">
               {links.map((s) => (
@@ -115,9 +115,9 @@ export default function About() {
                   <Pending text={c.issuer} />
                 </span>
                 <span>{c.date}</span>
-                {c.credentialUrl && (
-                  <ArrowLink to={c.credentialUrl} icon="arrow-up-right">
-                    Credential
+                {(c.credentialUrl ?? c.pdf) && (
+                  <ArrowLink to={(c.credentialUrl ?? c.pdf)!} icon="arrow-up-right">
+                    {c.credentialUrl ? 'Credential' : 'Certificate'}
                   </ArrowLink>
                 )}
               </li>

@@ -25,7 +25,8 @@ export function ArrowLink({ to, children, icon = 'arrow-right', variant = 'line'
   );
 
   if (isExternal(to)) {
-    const newTab = to.startsWith('http');
+    // Web links and documents (e.g. the resume PDF) open in a new tab so the portfolio stays open.
+    const newTab = to.startsWith('http') || to.endsWith('.pdf');
     return (
       <a href={to} className={cls} download={download} {...(newTab ? { target: '_blank', rel: 'noreferrer' } : {})}>
         {inner}

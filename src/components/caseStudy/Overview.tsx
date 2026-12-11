@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { CaseStudy, Project } from '../../content/types';
 import { ArrowLink } from '../ui/ArrowLink';
+import { CaseVideo } from '../ui/CaseVideo';
 import { Pending } from '../ui/Pending';
 import { Reveal } from '../ui/Reveal';
 import { pad } from './blocks';
@@ -106,6 +107,11 @@ export function ResultsSection({ results, project }: { results: CaseStudy['resul
             {p}
           </p>
         ))}
+        {results.video && (
+          <div className={styles.videoBlock} data-portrait={results.video.height > results.video.width || undefined}>
+            <CaseVideo video={results.video} />
+          </div>
+        )}
         {results.image && (
           <figure className={styles.resultsFigure}>
             <img

@@ -1,12 +1,30 @@
 import { ac, answerCampusCaseStudy } from './caseStudies/answerCampus';
 import { fn, fortniteCaseStudy } from './caseStudies/fortnite';
 import { md, minecraftDungeonsCaseStudy } from './caseStudies/minecraftDungeons';
+import { mc, moodClipCaseStudy } from './caseStudies/moodclip';
 import { tinyTempoCaseStudy, tt } from './caseStudies/tinyTempo';
 import { sift, siftCaseStudy } from './caseStudies/sift';
 import { tip, tippingCaseStudy } from './caseStudies/tipping';
 import type { Project } from './types';
 
 export const projects: Project[] = [
+  {
+    slug: 'sift',
+    title: 'SIFT',
+    headline: 'Helping teens scroll with intention.',
+    summary: 'A digital wellness companion helping teens develop more intentional scrolling habits.',
+    role: 'UI/UX Designer & Visual Designer',
+    industry: 'Digital wellness',
+    category: 'UI/UX Design · UX Research',
+    duration: 'August – December 2026',
+    year: '2026',
+    tags: ['Figma', 'FigJam', 'Procreate', 'UX research', 'Brand identity'],
+    cover: { src: sift.prototype.poster, alt: sift.prototype.label, width: 1600, height: 900 },
+    video: { src: sift.prototype.src, width: sift.prototype.width, height: sift.prototype.height },
+    featured: true,
+    accent: '#16306B',
+    caseStudy: siftCaseStudy,
+  },
   {
     slug: 'answer-campus',
     title: 'Answer Campus',
@@ -27,21 +45,22 @@ export const projects: Project[] = [
     caseStudy: answerCampusCaseStudy,
   },
   {
-    slug: 'sift',
-    title: 'SIFT',
-    headline: 'Helping teens scroll with intention.',
-    summary: 'A digital wellness companion helping teens develop more intentional scrolling habits.',
-    role: 'UI/UX Designer & Visual Designer',
-    industry: 'Digital wellness',
-    category: 'UI/UX Design · UX Research',
-    duration: 'August – December 2026',
+    slug: 'mood-clip',
+    title: 'Mood Clip',
+    headline: 'Wear your personality.',
+    summary: 'An interactive digital hair accessory combining personal expression, pixel art, and connected technology.',
+    role: 'Designer & Developer',
+    industry: 'Wearable technology',
+    category: 'Interaction Design · Physical Computing',
+    duration: 'Fall 2026',
     year: '2026',
-    tags: ['Figma', 'FigJam', 'Procreate', 'UX research', 'Brand identity'],
-    cover: { src: sift.prototype.poster, alt: sift.prototype.label, width: 1600, height: 900 },
-    video: { src: sift.prototype.src, width: sift.prototype.width, height: sift.prototype.height },
+    tags: ['CircuitPython', 'Pixel art', 'ESP32-S3', 'Vercel', 'Spotify API'],
+    cover: { src: mc.preview.poster, alt: mc.preview.label, width: 1280, height: 720 },
+    video: { src: mc.preview.src, width: mc.preview.width, height: mc.preview.height },
     featured: true,
-    accent: '#16306B',
-    caseStudy: siftCaseStudy,
+    accent: '#2b2420',
+    externalLink: { label: 'View the code on GitHub', href: 'https://github.com/ellaHart/CIM383WearableClip' },
+    caseStudy: moodClipCaseStudy,
   },
   {
     slug: 'minecraft-dungeons',
@@ -97,7 +116,7 @@ export const projects: Project[] = [
     tags: ['Figma', 'Google Stitch', 'UML', 'Requirements (SRS)', 'Architecture (SAS)'],
     cover: { src: tt.preview.poster, alt: tt.preview.label, width: 1600, height: 900 },
     video: { src: tt.preview.src, width: tt.preview.width, height: tt.preview.height },
-    featured: true,
+    featured: false,
     accent: '#14204a',
     caseStudy: tinyTempoCaseStudy,
   },

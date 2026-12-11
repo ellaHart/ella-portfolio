@@ -177,6 +177,30 @@ for (const f of (await readdir(`${SRC}/fortnite/accessibility`)).filter((f) => /
   }
 }
 
+// Mood Clip. Boards are cropped to Ella's own designs (stock hairclip photos,
+// a copied Magic 8 Ball answer list and a watermarked record illustration are
+// left out). Pixel art is saved losslessly; the spritesheet is pre-scaled 8×
+// with nearest-neighbour. Hardware clips come from a tonemapped 1280×720
+// master of the 4K HDR phone recording; app clips from the screen recording.
+{
+  const M = `${SRC}/moodclip`;
+  const OUTM = `${OUT}/images/projects/moodclip`;
+  await mkdir(OUTM, { recursive: true });
+  for (const name of ['status-screens', 'aquarium-board', 'magic8-screens', 'spotify-screens', 'spritesheet-8x']) {
+    await sharp(`${M}/boards/${name}.png`).webp({ lossless: true }).toFile(`${OUTM}/${name}.webp`);
+  }
+  for (const name of ['app-dashboard', 'app-screens', 'app-device']) {
+    await sharp(`${M}/screens/${name}.png`).resize({ width: 600 }).webp({ quality: 86 }).toFile(`${OUTM}/${name}.webp`);
+  }
+  for (const f of (await readdir(`${M}/stills`)).filter((f) => f.endsWith('-poster.png'))) {
+    await sharp(`${M}/stills/${f}`).resize({ width: 1280, withoutEnlargement: true }).webp({ quality: 82 }).toFile(`${OUTM}/${f.replace('.png', '.webp')}`);
+  }
+  await mkdir(`${OUT}/videos/moodclip`, { recursive: true });
+  for (const f of await readdir(`${M}/video`)) {
+    await copyFile(`${M}/video/${f}`, `${OUT}/videos/moodclip/${f}`);
+  }
+}
+
 // SIFT. Sources were extracted from the team's case-study deck (SIFT.pdf,
 // rendered at 3200px), the style guide and component sheets, the hi-fi
 // prototype board, and frames of the prototype recordings chosen where no
